@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Balanced 7 System & Score</title>
+    <style>
+        :root {
+            --health: #d63031;
+            --wealth: #e17055;
+            --happiness: #fdcb6e;
+            --wisdom: #0984e3;
+            --success: #00b894;
+            --dark: #2d3436;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #dfe6e9;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 650px;
+            width: 100%;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .section {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 8px;
+            transition: 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .section.active-sec {
+            background: #f8f9fa;
+            border-color: #ddd;
+        }
+
+        .section h3 {
+            margin: 0 0 10px 0;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .habit-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5px;
+        }
+
+        .habit-item {
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 4px;
+        }
+
+        .habit-item:hover {
+            background: #eee;
+        }
+
+        .habit-item input {
+            margin-right: 10px;
+            accent-color: var(--dark);
+        }
+
+        /* Scoring Dashboard */
+        .dashboard {
+            position: sticky;
+            bottom: 0;
+            background: var(--dark);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        .percentage {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin: 0;
+            color: #636e72;
+            transition: 0.4s;
+        }
+
+        .percentage.unlocked {
+            color: var(--success);
+        }
+
+        .progress-container {
+            width: 100%;
+            background: #444;
+            height: 10px;
+            border-radius: 5px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: var(--success);
+            transition: 0.5s ease;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .status-msg {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            color: #fab1a0;
+        }
+
+        .disabled {
+            opacity: 0.3;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2 style="text-align:center; margin-top:0;">Balanced 7 System</h2>
+
+        <div class="section" id="sec-health">
+            <h3 style="color: var(--health);">1. Health</h3>
+            <div class="habit-list">
+                <label class="habit-item"><input type="checkbox" class="habit" data-cat="health"> Fresh air</label>
+                <label class="habit-item"><input type="checkbox" class="habit" data-cat="health"> Move 30 min</label>
+                <label class="habit-item"><input type="checkbox" class="habit" data-cat="health"> Sleep 8+ hrs</label>
+                <label class="habit-item"><input type="checkbox" class="habit" data-cat="health"> Drink 8
+                    glasses</label>
+                <label class="habit-item"><input type="checkbox" class="habit" data-cat="health"> Healthy meals</label>
+                <label class="habit-item"><input type="checkbox" class="habit" data-cat="health"> Got sunlight</label>
+                <label class="habit-item"><input type="checkbox" class="habit" data-cat="health"> Good posture</label>
+                <label class="habit-item"><input type="checkbox" class="habit" data-cat="health"> Ate less sugar</label>
+                <label class="habit-item"><input type="checkbox" class="habit" data-cat="health"> No screen</label>
+                <label class="habit-item"><input type="checkbox" class="habit" data-cat="health"> Quit sugar</label>
+            </div>
+        </div>
+
+        <div class="section" id="sec-wealth">
+            <h3 style="color: var(--wealth);">2. Wealth</h3>
+            <div class="habit-list">
+                <label class="habit-item"><input type="checkbox" class="habit" data-cat="wealth"> Have a budget</label>
+                <label class="habit-item"><input type="checkbox" class="habit" data-cat="wealth"> Monetize skill</label>
+                <label class="habit-item"><input type="checkbox" class="habit" data-cat="wealth"> Saved money</label>
+                <label class="habit-item"><input type="checkbox" class="habit" data-cat="wealth"> Shopped with
+                    list</label>
+            </div>
+        </div>
+
+        <div class="section" id="sec-happiness">
+            <h3 style="color: var(--happiness);">3. Happiness</h3>
+            <div class="habit-list">
+                <label class="habit-item"><input type="checkbox" class="habit" data-cat="happiness"> Journal 1
+                    page</label>
+                <label class="habit-item"><input type="checkbox" class="habit" data-cat="happiness"> Smile at
+                    self</label>
+                <label class="habit-item"><input type="checkbox" class="habit" data-cat="happiness"> Self care</label>
+                <label class="habit-item"><input type="checkbox" class="habit" data-cat="happiness"> Laughter</label>
+                <label class="habit-item"><input type="checkbox" class="habit" data-cat="happiness"> Talk to dear
+                    ones</label>
+                <label class="habit-item"><input type="checkbox" class="habit" data-cat="happiness"> Declutter</label>
+                <label class="habit-item"><input type="checkbox" class="habit" data-cat="happiness"> Follow
+                    hobby</label>
+                <label class="habit-item"><input type="checkbox" class="habit" data-cat="happiness"> Gratitude</label>
+                <label class="habit-item"><input type="checkbox" class="habit" data-cat="happiness"> Time
+                    outdoors</label>
+                <label class="habit-item"><input type="checkbox" class="habit" data-cat="happiness"> Meditation</label>
+            </div>
+        </div>
+
+        <div class="section" id="sec-wisdom">
+            <h3 style="color: var(--wisdom);">4. Wiser</h3>
+            <div class="habit-list">
+                <label class="habit-item"><input type="checkbox" class="habit" data-cat="wisdom"> Read a book</label>
+                <label class="habit-item"><input type="checkbox" class="habit" data-cat="wisdom"> Build a skill</label>
+                <label class="habit-item"><input type="checkbox" class="habit" data-cat="wisdom"> Listen podcast</label>
+                <label class="habit-item"><input type="checkbox" class="habit" data-cat="wisdom"> Helpful video</label>
+                <label class="habit-item"><input type="checkbox" class="habit" data-cat="wisdom"> Course chapter</label>
+                <label class="habit-item"><input type="checkbox" class="habit" data-cat="wisdom"> Write ideas</label>
+                <label class="habit-item"><input type="checkbox" class="habit" data-cat="wisdom"> Mental model</label>
+                <label class="habit-item"><input type="checkbox" class="habit" data-cat="wisdom"> Duolingo</label>
+                <label class="habit-item"><input type="checkbox" class="habit" data-cat="wisdom"> Introspection</label>
+                <label class="habit-item"><input type="checkbox" class="habit" data-cat="wisdom"> Catalog
+                    knowledge</label>
+            </div>
+        </div>
+
+        <div class="dashboard">
+            <p class="percentage" id="perc">0%</p>
+            <div class="progress-container">
+                <div class="progress-bar" id="bar"></div>
+            </div>
+            <div class="stats">
+                <span>SCORE: <span id="scoreText">0</span> / 7</span>
+                <span id="foundationMsg">FOUNDATION: ❌</span>
+            </div>
+            <div class="status-msg" id="msg">Touch all 4 sections to start.</div>
+        </div>
+    </div>
+
+    <script>
+        const habits = document.querySelectorAll('.habit');
+        const percEl = document.getElementById('perc');
+        const barEl = document.getElementById('bar');
+        const scoreTextEl = document.getElementById('scoreText');
+        const foundMsgEl = document.getElementById('foundationMsg');
+        const msgEl = document.getElementById('msg');
+
+        function update() {
+            const selected = Array.from(habits).filter(h => h.checked);
+            const count = selected.length;
+
+            // Category Check
+            const cats = {
+                health: selected.some(h => h.dataset.cat === 'health'),
+                wealth: selected.some(h => h.dataset.cat === 'wealth'),
+                happiness: selected.some(h => h.dataset.cat === 'happiness'),
+                wisdom: selected.some(h => h.dataset.cat === 'wisdom')
+            };
+
+            // Update section styling
+            Object.keys(cats).forEach(c => {
+                document.getElementById(`sec-${c}`).className = cats[c] ? 'section active-sec' : 'section';
+            });
+
+            const isBalanced = Object.values(cats).every(v => v === true);
+
+            // Calculation Logic
+            let percentage = 0;
+            if (isBalanced) {
+                // If balanced, calculate percentage based on 7 points
+                // Clamp count to 7 for percentage math
+                let mathCount = Math.min(count, 7);
+                percentage = Math.round((mathCount / 7) * 100);
+
+                percEl.classList.add('unlocked');
+                foundMsgEl.textContent = "FOUNDATION: ✅";
+                foundMsgEl.style.color = "var(--success)";
+
+                if (count === 7) msgEl.textContent = "100% Productivity Achieved! 🏆";
+                else if (count > 7) msgEl.textContent = "Over 7 points! Please uncheck some.";
+                else msgEl.textContent = `Keep going! ${7 - count} more to 100%.`;
+            } else {
+                // If not balanced, score and percentage stay at 0
+                percentage = 0;
+                percEl.classList.remove('unlocked');
+                foundMsgEl.textContent = "FOUNDATION: ❌";
+                foundMsgEl.style.color = "#fab1a0";
+                msgEl.textContent = "Missing categories. Touch all 4 to begin scoring.";
+            }
+
+            // Update UI
+            percEl.textContent = percentage + "%";
+            barEl.style.width = percentage + "%";
+            scoreTextEl.textContent = isBalanced ? count : "0";
+
+            // Lock at 7
+            habits.forEach(h => {
+                if (!h.checked && count >= 7) h.parentElement.classList.add('disabled');
+                else h.parentElement.classList.remove('disabled');
+            });
+        }
+
+        habits.forEach(h => h.addEventListener('change', update));
+    </script>
+
+</body>
+
+</html>
